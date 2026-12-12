@@ -4,6 +4,9 @@ import { Layout } from './components/Layout';
 import { INTERFACE } from './config';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
+import { ConvertLead } from './pages/ConvertLead';
+import { LeadDetail } from './pages/LeadDetail';
+import { Leads } from './pages/Leads';
 import { Tasks } from './pages/Tasks';
 
 export function App() {
@@ -20,6 +23,9 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
         <Route path="tasks" element={<Tasks />} />
+        <Route path="leads" element={<Leads />} />
+        <Route path="leads/:id" element={<LeadDetail />} />
+        <Route path="leads/:id/convert" element={<ConvertLead />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

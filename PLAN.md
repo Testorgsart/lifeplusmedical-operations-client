@@ -151,9 +151,9 @@ Q2 statuses and fields · Q4 reminder details · Q5 report delivery · Q6 commis
 ## Status
 - [x] Skeleton: login, layout, typed API client, access check
 - [x] Screen plan v1
-- [ ] Screens 2–4 (leads)
+- [x] Screens 2–4 (leads list, detail, convert). Gaps: documents upload (no endpoint), assignee picker (no users list for non-admins: only Assign to me / Unassign), follow-up date range and assignee filters
 - [ ] Screens 5–6 (customers)
-- [ ] Screen 1 (My Tasks)
+- [x] Screen 1 (My Tasks)
 - [ ] Screens 7–10 (payments, commission, reports)
 - [ ] Screens 11–13 (refunds)
 - [ ] Two-branch access test
@@ -162,3 +162,4 @@ Q2 statuses and fields · Q4 reminder details · Q5 report delivery · Q6 commis
 | Date | Change | By |
 |---|---|---|
 | 28 Nov 2026 | Repo created with skeleton and full screen plan v1 | Sarthak + Claude Code |
+| 12 Dec 2026 | My Tasks, Leads list, Lead detail, Convert lead built; nav filtered by `resource:action` permissions; shared helpers in src/lib and src/components/ui | Claude Code |
