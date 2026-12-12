@@ -152,9 +152,9 @@ Q2 statuses and fields · Q4 reminder details · Q5 report delivery · Q6 commis
 - [x] Skeleton: login, layout, typed API client, access check
 - [x] Screen plan v1
 - [x] Screens 2–4 (leads list, detail, convert). Gaps: documents upload (no endpoint), assignee picker (no users list for non-admins: only Assign to me / Unassign), follow-up date range and assignee filters
-- [ ] Screens 5–6 (customers)
+- [x] Screens 5–6 (customers list/detail: payments, extend, end rental, mark done). Gaps: onboarding checklist and reports (no documents endpoint), rental 'rent paid up to' and sales 'next service due' columns, commission status on rental
 - [x] Screen 1 (My Tasks)
-- [ ] Screens 7–10 (payments, commission, reports)
+- [ ] Screens 7–10: payments list + record payment + printable receipt done; commission and send report open
 - [ ] Screens 11–13 (refunds)
 - [ ] Two-branch access test
 
@@ -162,4 +162,5 @@ Q2 statuses and fields · Q4 reminder details · Q5 report delivery · Q6 commis
 | Date | Change | By |
 |---|---|---|
 | 28 Nov 2026 | Repo created with skeleton and full screen plan v1 | Sarthak + Claude Code |
+| 12 Dec 2026 | Customers (rentals/sales/sleep studies + detail), Payments list, Record payment, printable receipt built. Payments list has no mode/branch filter (API lacks them) | Claude Code |
 | 12 Dec 2026 | My Tasks, Leads list, Lead detail, Convert lead built; nav filtered by `resource:action` permissions; shared helpers in src/lib and src/components/ui | Claude Code |

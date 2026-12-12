@@ -7,6 +7,11 @@ import { Login } from './pages/Login';
 import { ConvertLead } from './pages/ConvertLead';
 import { LeadDetail } from './pages/LeadDetail';
 import { Leads } from './pages/Leads';
+import { CustomerDetail } from './pages/CustomerDetail';
+import { Customers } from './pages/Customers';
+import { PaymentReceipt } from './pages/PaymentReceipt';
+import { Payments } from './pages/Payments';
+import { RecordPayment } from './pages/RecordPayment';
 import { Tasks } from './pages/Tasks';
 
 export function App() {
@@ -26,6 +31,11 @@ export function App() {
         <Route path="leads" element={<Leads />} />
         <Route path="leads/:id" element={<LeadDetail />} />
         <Route path="leads/:id/convert" element={<ConvertLead />} />
+        <Route path="customers" element={<Customers />} />
+        <Route path="customers/:type/:id" element={<CustomerDetail />} />
+        <Route path="payments" element={<Payments />} />
+        <Route path="payments/new" element={<RecordPayment />} />
+        <Route path="payments/:id" element={<PaymentReceipt />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
