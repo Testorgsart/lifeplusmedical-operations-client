@@ -12,6 +12,9 @@ import { Customers } from './pages/Customers';
 import { PaymentReceipt } from './pages/PaymentReceipt';
 import { Payments } from './pages/Payments';
 import { RecordPayment } from './pages/RecordPayment';
+import { Commission } from './pages/Commission';
+import { NewRefund } from './pages/NewRefund';
+import { Refunds } from './pages/Refunds';
 import { Tasks } from './pages/Tasks';
 
 export function App() {
@@ -33,6 +36,9 @@ export function App() {
         <Route path="leads/:id/convert" element={<ConvertLead />} />
         <Route path="customers" element={<Customers />} />
         <Route path="customers/:type/:id" element={<CustomerDetail />} />
+        <Route path="commission" element={<Commission />} />
+        <Route path="refunds" element={<Refunds />} />
+        <Route path="refunds/new" element={<NewRefund />} />
         <Route path="payments" element={<Payments />} />
         <Route path="payments/new" element={<RecordPayment />} />
         <Route path="payments/:id" element={<PaymentReceipt />} />
