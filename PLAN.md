@@ -148,6 +148,14 @@ Build each screen once its endpoints show ✓ in the backend `PLAN.md`.
 ## Business input needed (from POC, by 2 Dec)
 Q2 statuses and fields · Q4 reminder details · Q5 report delivery · Q6 commission · Q9 message wording · Q19 rental extensions. Plus: screen wording, and which columns matter most on mobile.
 
+## API needs (not faked in the UI)
+- Documents upload/download and reports endpoints: onboarding checklist, lead documents, Send report (screen 10) are not built.
+- A users list for non-admins (`GET /api/admin/users` is admin-only): lead assignee picker only offers Assign to me / Unassign.
+- Payments list: no `mode` or `branch` filter in `GET /api/payments`; totals are for the current page only.
+- Rentals: no "rent paid up to" field; sales: no "next service due" field; commission has no lookup by rental (customer detail cannot show it).
+- Leads list: UI has no assignee or follow-up date range filter yet (the API supports them; assignee needs the users list).
+- `GET /api/refunds/candidates` returns no ended/ending flag, so "Start refund" relies on the search returning the record.
+
 ## Status
 - [x] Skeleton: login, layout, typed API client, access check
 - [x] Screen plan v1
@@ -162,6 +170,7 @@ Q2 statuses and fields · Q4 reminder details · Q5 report delivery · Q6 commis
 | Date | Change | By |
 |---|---|---|
 | 28 Nov 2026 | Repo created with skeleton and full screen plan v1 | Sarthak + Claude Code |
+| 12 Dec 2026 | Verified in browser at 375px as priya.udupi and admin (tasks, lead, convert, payment + receipt, refund create/approve/paid, commission pay) | Claude Code |
 | 12 Dec 2026 | Commission and Refunds (new refund, list, approve/reject/paid, bank details with audit notice) built | Claude Code |
 | 12 Dec 2026 | Customers (rentals/sales/sleep studies + detail), Payments list, Record payment, printable receipt built. Payments list has no mode/branch filter (API lacks them) | Claude Code |
 | 12 Dec 2026 | My Tasks, Leads list, Lead detail, Convert lead built; nav filtered by `resource:action` permissions; shared helpers in src/lib and src/components/ui | Claude Code |

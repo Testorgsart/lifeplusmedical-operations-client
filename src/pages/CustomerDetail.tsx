@@ -25,7 +25,7 @@ export function CustomerDetail() {
           <h1 className="text-xl font-semibold">{s.name}</h1>
           {s.badge && <Badge tone={s.badge[1] || undefined}>{s.badge[0]}</Badge>}
         </div>
-        <p className="text-sm text-slate-600">{label(SUBJECT[t])} · {label(rec.d.branch)}{rec.d.doctorName && ` · Dr ${rec.d.doctorName}`}</p>
+        <p className="text-sm text-slate-600">{label(SUBJECT[t])} · {label(rec.d.branch)}{rec.d.doctorName && ` · ${rec.d.doctorName}`}</p>
         <p className="mt-1 text-sm text-slate-600">{s.line}</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a href={`tel:${s.phone}`} className={btnPrimary}>Call {s.phone}</a>

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { api } from '../api/client';
 import { btnPrimary, ErrorBox, Field, inp, Loading } from '../components/ui';
-import { errMsg, fromLocalInput, label, today } from '../lib/format';
+import { errMsg, fromLocalInput, label, toLocalInput, today } from '../lib/format';
 import { useLoad } from '../lib/useLoad';
 
 type Kind = 'rental' | 'sale' | 'sleep_study';
@@ -14,15 +14,21 @@ export function ConvertLead() {
   const nav = useNavigate();
   const { data: lead, error, loading } = useLoad(() => api.GET('/api/leads/{id}', { params: { path: { id } } }), [id]);
   const [kind, setKind] = useState<Kind | null>(null);
-  const [v, setV] = useState<Record<string, string>>({ startDate: today(), soldOn: today(), deposit: '0' });
+  const [typed, setV] = useState<Record<string, string>>({ startDate: today(), soldOn: today() });
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   if (loading) return <Loading />;
   if (!lead) return <ErrorBox msg={error} />;
+  // Prefill from the branch-head details saved on the lead; anything typed wins.
+  const d = lead.details;
+  const defaults: Record<string, string | undefined> = {
+    monthlyRent: d?.rentalPrice?.toString(), deposit: d?.deposit?.toString() ?? '0', machinePrice: d?.price?.toString(), price: d?.price?.toString(), scheduledAt: toLocalInput(d?.scheduleAt),
+  };
+  const v = { ...defaults, ...typed };
   const k: Kind = kind ?? (lead.type === 'technical_service' ? 'rental' : lead.type);
   const f = (key: string, l: string, type = 'text', req = false) => (
     <Field label={l + (req ? '' : ' (optional)')}>
-      <input type={type} required={req} inputMode={type === 'number' ? 'numeric' : undefined} min={type === 'number' ? 0 : undefined} value={v[key] ?? ''} onChange={(e) => setV({ ...v, [key]: e.target.value })} className={inp} />
+      <input type={type} required={req} inputMode={type === 'number' ? 'numeric' : undefined} min={type === 'number' ? 0 : undefined} value={v[key] ?? ''} onChange={(e) => setV({ ...typed, [key]: e.target.value })} className={inp} />
     </Field>
   );
 
@@ -32,9 +38,9 @@ export function ConvertLead() {
     setErr(null);
     const n = (s?: string) => (s ? Number(s) : undefined);
     const body =
-      k === 'rental' ? { type: k, startDate: v.startDate, endDate: v.endDate, monthlyRent: n(v.monthlyRent)!, deposit: n(v.deposit) }
-      : k === 'sale' ? { type: k, soldOn: v.soldOn, machinePrice: n(v.machinePrice)!, consumables: v.consumables || undefined }
-      : { type: k, scheduledAt: fromLocalInput(v.scheduledAt), doneOn: v.doneOn || undefined, price: n(v.price) };
+      k === 'rental' ? { type: k, startDate: v.startDate!, endDate: v.endDate!, monthlyRent: n(v.monthlyRent)!, deposit: n(v.deposit) }
+      : k === 'sale' ? { type: k, soldOn: v.soldOn!, machinePrice: n(v.machinePrice)!, consumables: v.consumables || undefined }
+      : { type: k, scheduledAt: fromLocalInput(v.scheduledAt ?? ''), doneOn: v.doneOn || undefined, price: n(v.price) };
     const { data, error } = await api.POST('/api/leads/{id}/convert', { params: { path: { id } }, body });
     setBusy(false);
     if (data) nav(`/customers/${PATH[data.subjectType]}/${data.subjectId}`);

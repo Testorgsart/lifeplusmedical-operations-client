@@ -23,7 +23,7 @@ export const monthLabel = (s?: string | null) => (s ? new Date(s + 'T00:00:00Z')
 export const toLocalInput = (iso?: string | null) => (iso ? new Date(new Date(iso).getTime() - new Date(iso).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '');
 export const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : undefined);
 
-export const label = (s?: string | null) => (s ? s.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '—');
+export const label = (s?: string | null) => (s === 'upi' ? 'UPI' : s ? s.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '—');
 
 // The API returns { error, message } (409/400), { error: 'validation', issues } or { error: 'forbidden', permission }.
 export function errMsg(e: unknown): string {

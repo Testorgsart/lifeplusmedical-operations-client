@@ -30,7 +30,7 @@ export function LeadDetail() {
           <Badge>{l.status}</Badge>
         </div>
         <p className="text-sm text-slate-600">
-          {label(l.type)} · {l.source === 'doctor' && l.sourceDoctorName ? `Dr ${l.sourceDoctorName}` : label(l.source)} · {label(l.branch)} · {l.area ?? 'No area'}
+          {label(l.type)} · {l.source === 'doctor' && l.sourceDoctorName ? l.sourceDoctorName : label(l.source)} · {label(l.branch)} · {l.area ?? 'No area'}
         </p>
         <p className="text-sm text-slate-600">Created {fmtDate(l.createdAt)}{l.device && ` · ${l.device}`}</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
@@ -40,8 +40,8 @@ export function LeadDetail() {
         {can('leads:write') && !converted && <Link to={`/leads/${l.id}/convert`} className={`${btnPrimary} mt-2 w-full bg-green-700`}>Convert lead</Link>}
         {converted && <p className="mt-2 text-sm text-green-800">Converted on {fmtDate(l.convertedAt)}. Find them under Customers.</p>}
       </div>
-      {!converted && can('leads:write') && <StatusBox l={l} onSaved={reload} />}
-      <FollowUpAssignee l={l} onSaved={reload} canWrite={can('leads:write') && !converted} canAssign={can('leads:assign') && !converted} myId={user!.id} />
+      {!converted && can('leads:write') && <StatusBox key={`${l.status}${l.nextFollowUpOn}`} l={l} onSaved={reload} />}
+      <FollowUpAssignee key={`${l.nextFollowUpOn}${l.assignedTo}`} l={l} onSaved={reload} canWrite={can('leads:write') && !converted} canAssign={can('leads:assign') && !converted} myId={user!.id} />
       {can('leads:write') && !converted && <DetailsForm l={l} onSaved={reload} />}
       <Section title="Open tasks">
         {l.tasks.filter((t) => t.status !== 'done' && t.status !== 'cancelled').length === 0 ? <Empty>No open tasks.</Empty> : (

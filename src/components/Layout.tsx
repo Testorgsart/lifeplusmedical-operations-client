@@ -9,11 +9,11 @@ export function Layout() {
     <div className="min-h-dvh bg-slate-50 text-slate-900">
       <header className="border-b bg-white print:hidden">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2">
-          <span className="font-semibold">Life Plus · {APP_TITLE}</span>
-          <span className="ml-auto truncate text-xs text-slate-600">
+          <span className="whitespace-nowrap text-sm font-semibold">Life Plus · {APP_TITLE}</span>
+          <span className="ml-auto min-w-0 truncate text-xs text-slate-600">
             {user?.name} · {user?.branch ?? 'All branches'}
           </span>
-          <button onClick={logout} className="min-h-11 text-sm text-slate-600 underline">Log out</button>
+          <button onClick={logout} className="min-h-11 whitespace-nowrap text-sm text-slate-600 underline">Log out</button>
         </div>
         {nav.length > 1 && (
           <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-2 pb-2 text-sm">

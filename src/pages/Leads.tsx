@@ -59,7 +59,7 @@ export function Leads() {
                   <td className="px-3 py-2 font-medium"><Link to={`/leads/${l.id}`}>{l.name}</Link></td>
                   <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}><Call phone={l.phone} /></td>
                   <td className="px-3 py-2">{label(l.type)}</td>
-                  <td className="px-3 py-2">{l.source === 'doctor' && l.sourceDoctorName ? `Dr ${l.sourceDoctorName}` : label(l.source)}</td>
+                  <td className="px-3 py-2">{l.source === 'doctor' && l.sourceDoctorName ? l.sourceDoctorName : label(l.source)}</td>
                   <td className="px-3 py-2"><Badge>{l.status}</Badge></td>
                   <td className="px-3 py-2">{l.assignedToName ?? '—'}</td>
                   <td className="px-3 py-2">{fmtDate(l.nextFollowUpOn)}</td>
@@ -85,7 +85,7 @@ function LeadCard({ l }: { l: LeadRow }) {
           <Badge>{l.status}</Badge>
         </div>
         <p className="text-sm text-slate-600">
-          {label(l.type)} · {l.source === 'doctor' && l.sourceDoctorName ? `Dr ${l.sourceDoctorName}` : label(l.source)}
+          {label(l.type)} · {l.source === 'doctor' && l.sourceDoctorName ? l.sourceDoctorName : label(l.source)}
         </p>
         <p className="text-sm text-slate-600">Follow-up {fmtDate(l.nextFollowUpOn)} · {l.assignedToName ?? 'Unassigned'}</p>
       </Link>
