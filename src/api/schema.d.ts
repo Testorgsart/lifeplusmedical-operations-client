@@ -165,6 +165,3735 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                username: string;
+                                /** @enum {string|null} */
+                                branch: "udupi" | "mangalore" | "shimoga" | null;
+                                active: boolean;
+                                roles: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                }[];
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        username: string;
+                        password: string;
+                        /**
+                         * @default null
+                         * @enum {string|null}
+                         */
+                        branch?: "udupi" | "mangalore" | "shimoga" | null;
+                        /** @default [] */
+                        roleIds?: string[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            username: string;
+                            /** @enum {string|null} */
+                            branch: "udupi" | "mangalore" | "shimoga" | null;
+                            active: boolean;
+                            roles: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        /** @enum {string|null} */
+                        branch?: "udupi" | "mangalore" | "shimoga" | null;
+                        active?: boolean;
+                        roleIds?: string[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            username: string;
+                            /** @enum {string|null} */
+                            branch: "udupi" | "mangalore" | "shimoga" | null;
+                            active: boolean;
+                            roles: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/admin/users/{id}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        password: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": null;
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                permissions: string[];
+                                userCount: number;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        /** @default [] */
+                        permissions?: ("enquiry:create" | "leads:read" | "leads:write" | "leads:assign" | "customers:read" | "customers:write" | "payments:read" | "payments:write" | "documents:read" | "documents:upload" | "tasks:read" | "tasks:write" | "refunds:read" | "refunds:request" | "refunds:approve" | "commission:read" | "commission:pay" | "admin:users" | "admin:roles" | "admin:audit" | "admin:templates" | "admin:reminder_rules" | "dashboard:view")[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            permissions: string[];
+                            userCount: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/roles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        permissions?: ("enquiry:create" | "leads:read" | "leads:write" | "leads:assign" | "customers:read" | "customers:write" | "payments:read" | "payments:write" | "documents:read" | "documents:upload" | "tasks:read" | "tasks:write" | "refunds:read" | "refunds:request" | "refunds:approve" | "commission:read" | "commission:pay" | "admin:users" | "admin:roles" | "admin:audit" | "admin:templates" | "admin:reminder_rules" | "dashboard:view")[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            permissions: string[];
+                            userCount: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/admin/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            groups: {
+                                interface: string;
+                                permissions: string[];
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/audit-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    action?: string;
+                    entity?: string;
+                    userId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                at: string;
+                                /** Format: uuid */
+                                userId: string | null;
+                                userName: string | null;
+                                action: string;
+                                entity: string;
+                                entityId: string | null;
+                                diff: unknown;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/hospitals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                region: string | null;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        region?: string;
+                        /** @enum {string} */
+                        branch?: "udupi" | "mangalore" | "shimoga";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            region: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/doctors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                designation: string | null;
+                                phone: string | null;
+                                /** Format: uuid */
+                                hospitalId: string | null;
+                                hospitalName: string | null;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        designation?: string;
+                        phone?: string;
+                        /** Format: uuid */
+                        hospitalId?: string;
+                        /** @enum {string} */
+                        branch?: "udupi" | "mangalore" | "shimoga";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            designation: string | null;
+                            phone: string | null;
+                            /** Format: uuid */
+                            hospitalId: string | null;
+                            hospitalName: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/check-phone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    phone: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                status: string;
+                                type: string;
+                                createdAt: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    status?: string;
+                    type?: "sleep_study" | "rental" | "sale" | "technical_service";
+                    source?: "doctor" | "website" | "google" | "family" | "other";
+                    branch?: "udupi" | "mangalore" | "shimoga";
+                    assignedTo?: string;
+                    followUpFrom?: string;
+                    followUpTo?: string;
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                phone: string;
+                                name: string;
+                                area: string | null;
+                                device: string | null;
+                                /** @enum {string} */
+                                type: "sleep_study" | "rental" | "sale" | "technical_service";
+                                /** @enum {string} */
+                                source: "doctor" | "website" | "google" | "family" | "other";
+                                /** Format: uuid */
+                                sourceDoctorId: string | null;
+                                sourceDoctorName: string | null;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                status: string;
+                                /** Format: uuid */
+                                assignedTo: string | null;
+                                assignedToName: string | null;
+                                nextFollowUpOn: string | null;
+                                convertedAt: string | null;
+                                /** Format: uuid */
+                                patientId: string | null;
+                                createdAt: string;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        phone: string;
+                        name: string;
+                        area?: string;
+                        device?: string;
+                        /** @enum {string} */
+                        type: "sleep_study" | "rental" | "sale" | "technical_service";
+                        /** @enum {string} */
+                        source: "doctor" | "website" | "google" | "family" | "other";
+                        /** Format: uuid */
+                        sourceDoctorId?: string;
+                        /** @enum {string} */
+                        branch?: "udupi" | "mangalore" | "shimoga";
+                        nextFollowUpOn?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            phone: string;
+                            name: string;
+                            area: string | null;
+                            device: string | null;
+                            /** @enum {string} */
+                            type: "sleep_study" | "rental" | "sale" | "technical_service";
+                            /** @enum {string} */
+                            source: "doctor" | "website" | "google" | "family" | "other";
+                            /** Format: uuid */
+                            sourceDoctorId: string | null;
+                            sourceDoctorName: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            status: string;
+                            /** Format: uuid */
+                            assignedTo: string | null;
+                            assignedToName: string | null;
+                            nextFollowUpOn: string | null;
+                            convertedAt: string | null;
+                            /** Format: uuid */
+                            patientId: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            phone: string;
+                            name: string;
+                            area: string | null;
+                            device: string | null;
+                            /** @enum {string} */
+                            type: "sleep_study" | "rental" | "sale" | "technical_service";
+                            /** @enum {string} */
+                            source: "doctor" | "website" | "google" | "family" | "other";
+                            /** Format: uuid */
+                            sourceDoctorId: string | null;
+                            sourceDoctorName: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            status: string;
+                            /** Format: uuid */
+                            assignedTo: string | null;
+                            assignedToName: string | null;
+                            nextFollowUpOn: string | null;
+                            convertedAt: string | null;
+                            /** Format: uuid */
+                            patientId: string | null;
+                            createdAt: string;
+                            details: {
+                                preciseLocation: string | null;
+                                machineDescription: string | null;
+                                price: number | null;
+                                rentalPrice: number | null;
+                                deposit: number | null;
+                                scheduleAt: string | null;
+                            } | null;
+                            events: {
+                                /** Format: uuid */
+                                id: string;
+                                type: string;
+                                body: string | null;
+                                byName: string | null;
+                                at: string;
+                            }[];
+                            tasks: {
+                                /** Format: uuid */
+                                id: string;
+                                title: string;
+                                dueOn: string;
+                                status: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status?: "new" | "contacted" | "follow_up" | "quoted" | "scheduled" | "converted" | "not_interested" | "lost";
+                        nextFollowUpOn?: string | null;
+                        /** Format: uuid */
+                        assignedTo?: string | null;
+                        name?: string;
+                        area?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            phone: string;
+                            name: string;
+                            area: string | null;
+                            device: string | null;
+                            /** @enum {string} */
+                            type: "sleep_study" | "rental" | "sale" | "technical_service";
+                            /** @enum {string} */
+                            source: "doctor" | "website" | "google" | "family" | "other";
+                            /** Format: uuid */
+                            sourceDoctorId: string | null;
+                            sourceDoctorName: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            status: string;
+                            /** Format: uuid */
+                            assignedTo: string | null;
+                            assignedToName: string | null;
+                            nextFollowUpOn: string | null;
+                            convertedAt: string | null;
+                            /** Format: uuid */
+                            patientId: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/leads/{id}/details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        preciseLocation?: string;
+                        machineDescription?: string;
+                        price?: number;
+                        rentalPrice?: number;
+                        deposit?: number;
+                        /** Format: date-time */
+                        scheduleAt?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": null;
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        type: "note" | "call" | "message_prepared";
+                        body: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/{id}/convert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        type: "rental";
+                        startDate: string;
+                        endDate: string;
+                        monthlyRent: number;
+                        /** @default 0 */
+                        deposit?: number;
+                        /** Format: uuid */
+                        doctorId?: string;
+                    } | {
+                        /** @enum {string} */
+                        type: "sale";
+                        soldOn: string;
+                        machinePrice: number;
+                        consumables?: string;
+                        /** Format: uuid */
+                        doctorId?: string;
+                    } | {
+                        /** @enum {string} */
+                        type: "sleep_study";
+                        /** Format: date-time */
+                        scheduledAt?: string;
+                        doneOn?: string;
+                        price?: number;
+                        /** Format: uuid */
+                        doctorId?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            patientId: string;
+                            /** @enum {string} */
+                            subjectType: "rental" | "sale" | "sleep_study";
+                            /** Format: uuid */
+                            subjectId: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    q?: string;
+                    branch?: "udupi" | "mangalore" | "shimoga";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                phone: string;
+                                area: string | null;
+                                address: string | null;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                createdAt: string;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/patients/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            phone: string;
+                            area: string | null;
+                            address: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        phone?: string;
+                        area?: string;
+                        address?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            phone: string;
+                            area: string | null;
+                            address: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/rentals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    q?: string;
+                    branch?: "udupi" | "mangalore" | "shimoga";
+                    status?: "active" | "ended";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                leadId: string | null;
+                                /** Format: uuid */
+                                patientId: string;
+                                patientName: string;
+                                patientPhone: string;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                startDate: string;
+                                endDate: string;
+                                monthlyRent: number;
+                                deposit: number;
+                                status: string;
+                                /** Format: uuid */
+                                doctorId: string | null;
+                                doctorName: string | null;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rentals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            startDate: string;
+                            endDate: string;
+                            monthlyRent: number;
+                            deposit: number;
+                            status: string;
+                            /** Format: uuid */
+                            doctorId: string | null;
+                            doctorName: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        endDate?: string;
+                        /** @enum {string} */
+                        status?: "active" | "ended";
+                        monthlyRent?: number;
+                        deposit?: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            startDate: string;
+                            endDate: string;
+                            monthlyRent: number;
+                            deposit: number;
+                            status: string;
+                            /** Format: uuid */
+                            doctorId: string | null;
+                            doctorName: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    q?: string;
+                    branch?: "udupi" | "mangalore" | "shimoga";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                leadId: string | null;
+                                /** Format: uuid */
+                                patientId: string;
+                                patientName: string;
+                                patientPhone: string;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                soldOn: string;
+                                machinePrice: number;
+                                consumables: string | null;
+                                /** Format: uuid */
+                                doctorId: string | null;
+                                doctorName: string | null;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            soldOn: string;
+                            machinePrice: number;
+                            consumables: string | null;
+                            /** Format: uuid */
+                            doctorId: string | null;
+                            doctorName: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        machinePrice?: number;
+                        consumables?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            soldOn: string;
+                            machinePrice: number;
+                            consumables: string | null;
+                            /** Format: uuid */
+                            doctorId: string | null;
+                            doctorName: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/sleep-studies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    q?: string;
+                    branch?: "udupi" | "mangalore" | "shimoga";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                leadId: string | null;
+                                /** Format: uuid */
+                                patientId: string;
+                                patientName: string;
+                                patientPhone: string;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                scheduledAt: string | null;
+                                doneOn: string | null;
+                                price: number | null;
+                                /** Format: uuid */
+                                doctorId: string | null;
+                                doctorName: string | null;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sleep-studies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            scheduledAt: string | null;
+                            doneOn: string | null;
+                            price: number | null;
+                            /** Format: uuid */
+                            doctorId: string | null;
+                            doctorName: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        doneOn?: string;
+                        /** Format: date-time */
+                        scheduledAt?: string;
+                        price?: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            scheduledAt: string | null;
+                            doneOn: string | null;
+                            price: number | null;
+                            /** Format: uuid */
+                            doctorId: string | null;
+                            doctorName: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    bucket?: "overdue" | "today" | "upcoming" | "all" | "done";
+                    mine?: "true" | "false";
+                    branch?: "udupi" | "mangalore" | "shimoga";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                title: string;
+                                dueOn: string;
+                                effectiveDue: string;
+                                status: string;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                subjectType: string;
+                                /** Format: uuid */
+                                subjectId: string;
+                                /** Format: uuid */
+                                leadId: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                /** Format: uuid */
+                                assignedTo: string | null;
+                                assignedToName: string | null;
+                                templateCode: string | null;
+                                note: string | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/{id}/done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            dueOn: string;
+                            effectiveDue: string;
+                            status: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            subjectType: string;
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            name: string | null;
+                            phone: string | null;
+                            /** Format: uuid */
+                            assignedTo: string | null;
+                            assignedToName: string | null;
+                            templateCode: string | null;
+                            note: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/{id}/snooze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        until: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            dueOn: string;
+                            effectiveDue: string;
+                            status: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            subjectType: string;
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            name: string | null;
+                            phone: string | null;
+                            /** Format: uuid */
+                            assignedTo: string | null;
+                            assignedToName: string | null;
+                            templateCode: string | null;
+                            note: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            dueOn: string;
+                            effectiveDue: string;
+                            status: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            subjectType: string;
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            name: string | null;
+                            phone: string | null;
+                            /** Format: uuid */
+                            assignedTo: string | null;
+                            assignedToName: string | null;
+                            templateCode: string | null;
+                            note: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/messages/prepare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        template: string;
+                        /** @enum {string} */
+                        subjectType: "lead" | "rental" | "sale" | "sleep_study";
+                        /** Format: uuid */
+                        subjectId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            text: string;
+                            url: string;
+                            phone: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reminder-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                journey: string;
+                                title: string;
+                                subjectType: string;
+                                anchor: string;
+                                schedule: {
+                                    days?: number[];
+                                    months?: number[];
+                                    every?: number;
+                                    from?: number;
+                                    until?: string;
+                                };
+                                condition: unknown;
+                                assignee: string;
+                                templateCode: string | null;
+                                active: boolean;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reminder-rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        active?: boolean;
+                        schedule?: {
+                            days?: number[];
+                            months?: number[];
+                            every?: number;
+                            from?: number;
+                            until?: string;
+                        };
+                        title?: string;
+                        templateCode?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            journey: string;
+                            title: string;
+                            subjectType: string;
+                            anchor: string;
+                            schedule: {
+                                days?: number[];
+                                months?: number[];
+                                every?: number;
+                                from?: number;
+                                until?: string;
+                            };
+                            condition: unknown;
+                            assignee: string;
+                            templateCode: string | null;
+                            active: boolean;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/admin/message-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                title: string;
+                                body: string;
+                                active: boolean;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/message-templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        title?: string;
+                        body?: string;
+                        active?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            title: string;
+                            body: string;
+                            active: boolean;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    subjectType?: string;
+                    subjectId?: string;
+                    patientId?: string;
+                    kind?: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                    from?: string;
+                    to?: string;
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                receiptNo: string;
+                                /** @enum {string} */
+                                kind: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                                amount: number;
+                                /** @enum {string} */
+                                mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
+                                utr: string | null;
+                                challanRef: string | null;
+                                receivedOn: string;
+                                period: string | null;
+                                subjectType: string;
+                                /** Format: uuid */
+                                subjectId: string;
+                                /** Format: uuid */
+                                patientId: string;
+                                patientName: string;
+                                patientPhone: string;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                receivedByName: string | null;
+                                createdAt: string;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        kind: "rent" | "deposit" | "sleep_study" | "sale";
+                        amount: number;
+                        /** @enum {string} */
+                        mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
+                        utr?: string;
+                        challanRef?: string;
+                        receivedOn?: string;
+                        period?: string;
+                        /** Format: uuid */
+                        subjectId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            receiptNo: string;
+                            /** @enum {string} */
+                            kind: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                            amount: number;
+                            /** @enum {string} */
+                            mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
+                            utr: string | null;
+                            challanRef: string | null;
+                            receivedOn: string;
+                            period: string | null;
+                            subjectType: string;
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            receivedByName: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            receiptNo: string;
+                            /** @enum {string} */
+                            kind: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                            amount: number;
+                            /** @enum {string} */
+                            mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
+                            utr: string | null;
+                            challanRef: string | null;
+                            receivedOn: string;
+                            period: string | null;
+                            subjectType: string;
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            receivedByName: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    status?: "due" | "paid";
+                    doctorId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                doctorId: string;
+                                doctorName: string;
+                                /** Format: uuid */
+                                rentalId: string;
+                                patientName: string;
+                                amount: number | null;
+                                /** @enum {string} */
+                                status: "due" | "paid";
+                                payoutMode: string | null;
+                                payoutRef: string | null;
+                                paidOn: string | null;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                createdAt: string;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commissions/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        amount: number;
+                        /** @enum {string} */
+                        mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
+                        reference?: string;
+                        paidOn?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            doctorId: string;
+                            doctorName: string;
+                            /** Format: uuid */
+                            rentalId: string;
+                            patientName: string;
+                            amount: number | null;
+                            /** @enum {string} */
+                            status: "due" | "paid";
+                            payoutMode: string | null;
+                            payoutRef: string | null;
+                            paidOn: string | null;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** @enum {string} */
+                                subjectType: "rental" | "sale";
+                                /** Format: uuid */
+                                subjectId: string;
+                                patientName: string;
+                                patientPhone: string;
+                                label: string;
+                                depositAmount: number;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    status?: "pending" | "approved" | "paid" | "rejected";
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                subjectType: "rental" | "sale";
+                                /** Format: uuid */
+                                subjectId: string;
+                                /** Format: uuid */
+                                patientId: string;
+                                patientName: string;
+                                patientPhone: string;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                reason: string;
+                                returnedOn: string;
+                                collectedByName: string | null;
+                                problems: string | null;
+                                depositAmount: number;
+                                deductions: {
+                                    /** @enum {string} */
+                                    type: "transport" | "damage" | "other";
+                                    amount: number;
+                                    note?: string;
+                                }[];
+                                refundAmount: number;
+                                bankAccountLast4: string;
+                                /** @enum {string} */
+                                status: "pending" | "approved" | "paid" | "rejected";
+                                approvedByName: string | null;
+                                approvedAt: string | null;
+                                rejectedReason: string | null;
+                                neftUtr: string | null;
+                                refundedOn: string | null;
+                                challanRef: string | null;
+                                createdAt: string;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        subjectType: "rental" | "sale";
+                        /** Format: uuid */
+                        subjectId: string;
+                        reason: string;
+                        returnedOn: string;
+                        problems?: string;
+                        /** @default [] */
+                        deductions?: {
+                            /** @enum {string} */
+                            type: "transport" | "damage" | "other";
+                            amount: number;
+                            note?: string;
+                        }[];
+                        bank: {
+                            accountName: string;
+                            accountNumber: string;
+                            ifsc: string;
+                            bankName: string;
+                        };
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            subjectType: "rental" | "sale";
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            reason: string;
+                            returnedOn: string;
+                            collectedByName: string | null;
+                            problems: string | null;
+                            depositAmount: number;
+                            deductions: {
+                                /** @enum {string} */
+                                type: "transport" | "damage" | "other";
+                                amount: number;
+                                note?: string;
+                            }[];
+                            refundAmount: number;
+                            bankAccountLast4: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "paid" | "rejected";
+                            approvedByName: string | null;
+                            approvedAt: string | null;
+                            rejectedReason: string | null;
+                            neftUtr: string | null;
+                            refundedOn: string | null;
+                            challanRef: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            subjectType: "rental" | "sale";
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            reason: string;
+                            returnedOn: string;
+                            collectedByName: string | null;
+                            problems: string | null;
+                            depositAmount: number;
+                            deductions: {
+                                /** @enum {string} */
+                                type: "transport" | "damage" | "other";
+                                amount: number;
+                                note?: string;
+                            }[];
+                            refundAmount: number;
+                            bankAccountLast4: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "paid" | "rejected";
+                            approvedByName: string | null;
+                            approvedAt: string | null;
+                            rejectedReason: string | null;
+                            neftUtr: string | null;
+                            refundedOn: string | null;
+                            challanRef: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/{id}/bank-details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            accountName: string;
+                            accountNumber: string;
+                            ifsc: string;
+                            bankName: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            subjectType: "rental" | "sale";
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            reason: string;
+                            returnedOn: string;
+                            collectedByName: string | null;
+                            problems: string | null;
+                            depositAmount: number;
+                            deductions: {
+                                /** @enum {string} */
+                                type: "transport" | "damage" | "other";
+                                amount: number;
+                                note?: string;
+                            }[];
+                            refundAmount: number;
+                            bankAccountLast4: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "paid" | "rejected";
+                            approvedByName: string | null;
+                            approvedAt: string | null;
+                            rejectedReason: string | null;
+                            neftUtr: string | null;
+                            refundedOn: string | null;
+                            challanRef: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            subjectType: "rental" | "sale";
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            reason: string;
+                            returnedOn: string;
+                            collectedByName: string | null;
+                            problems: string | null;
+                            depositAmount: number;
+                            deductions: {
+                                /** @enum {string} */
+                                type: "transport" | "damage" | "other";
+                                amount: number;
+                                note?: string;
+                            }[];
+                            refundAmount: number;
+                            bankAccountLast4: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "paid" | "rejected";
+                            approvedByName: string | null;
+                            approvedAt: string | null;
+                            rejectedReason: string | null;
+                            neftUtr: string | null;
+                            refundedOn: string | null;
+                            challanRef: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/{id}/paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        neftUtr: string;
+                        refundedOn: string;
+                        challanRef?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            subjectType: "rental" | "sale";
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            reason: string;
+                            returnedOn: string;
+                            collectedByName: string | null;
+                            problems: string | null;
+                            depositAmount: number;
+                            deductions: {
+                                /** @enum {string} */
+                                type: "transport" | "damage" | "other";
+                                amount: number;
+                                note?: string;
+                            }[];
+                            refundAmount: number;
+                            bankAccountLast4: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "paid" | "rejected";
+                            approvedByName: string | null;
+                            approvedAt: string | null;
+                            rejectedReason: string | null;
+                            neftUtr: string | null;
+                            refundedOn: string | null;
+                            challanRef: string | null;
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
