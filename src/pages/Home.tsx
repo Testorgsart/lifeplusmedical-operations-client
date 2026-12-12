@@ -1,7 +1,10 @@
+import { Navigate } from 'react-router';
 import { useAuth } from '../auth';
+import { NAV } from '../config';
 
-// Placeholder. Replace with the first screen from PLAN.md › Screens.
+// Lands on the first screen the user may open (refund pickup staff go straight to New refund).
 export function Home() {
   const { user } = useAuth();
-  return <p>Signed in as {user?.name}. Build screens from PLAN.md.</p>;
+  const first = NAV.find((n) => n.any.some((p) => user?.permissions.includes(p)));
+  return first ? <Navigate to={first.to} replace /> : <p>Your account has no screens in this interface yet. Ask an admin.</p>;
 }

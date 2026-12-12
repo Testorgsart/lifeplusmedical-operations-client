@@ -4,6 +4,7 @@ import { Layout } from './components/Layout';
 import { INTERFACE } from './config';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
+import { Tasks } from './pages/Tasks';
 
 export function App() {
   const { user, loading } = useAuth();
@@ -18,6 +19,7 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+        <Route path="tasks" element={<Tasks />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
