@@ -1,98 +1,88 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { api } from '../api/client';
-import { Badge, BranchSelect, btnGhost, Call, card, Empty, ErrorBox, inp, Loading, Pager } from '../components/ui';
-import { fmtDate, label, waLink } from '../lib/format';
-import type { Branch, LeadRow } from '../lib/types';
+import { useAuth } from '../auth';
+import { Badge, BranchSelect, btnSm, btnSmPrimary, Call, Empty, ErrorBox, inp, Loading, PageTitle, Pager, TableWrap, td, th } from '../components/ui';
+import { fmtDate, label } from '../lib/format';
+import type { Branch } from '../lib/types';
 import { useDebounced, useLoad } from '../lib/useLoad';
 
 export const STATUSES = ['new', 'contacted', 'follow_up', 'quoted', 'scheduled', 'not_interested', 'lost'] as const;
-const TYPES = ['sleep_study', 'rental', 'sale', 'technical_service'] as const;
-const SOURCES = ['doctor', 'website', 'google', 'family', 'other'] as const;
+const TYPES = ['rental', 'sleep_study', 'sale', 'technical_service'] as const;
 const SIZE = 25;
+const TYPE_LABEL: Record<string, string> = { rental: 'Rental', sleep_study: 'Sleep study', sale: 'Sale', technical_service: 'Technical service' };
+const CLOSED = ['converted', 'not_interested', 'lost'];
 
 export function Leads() {
   const nav = useNavigate();
-  const [f, setF] = useState({ status: '', type: '', source: '', branch: '', q: '' });
+  const { user } = useAuth();
+  const canWrite = !!user?.permissions.includes('leads:write');
+  const [f, setF] = useState({ status: 'open', type: '', branch: '', q: '' });
   const [page, setPage] = useState(1);
   const q = useDebounced(f.q);
   const set = (k: keyof typeof f) => (v: string) => { setF({ ...f, [k]: v }); setPage(1); };
   const { data, error, loading } = useLoad(
     () => api.GET('/api/leads', { params: { query: {
       page, pageSize: SIZE, q: q || undefined,
-      status: f.status || undefined,
+      status: f.status,
       type: (f.type || undefined) as (typeof TYPES)[number] | undefined,
-      source: (f.source || undefined) as (typeof SOURCES)[number] | undefined,
       branch: (f.branch || undefined) as Branch | undefined,
     } } }),
-    [page, q, f.status, f.type, f.source, f.branch],
-  );
-  const sel = (k: 'status' | 'type' | 'source', all: string, opts: readonly string[]) => (
-    <select aria-label={all} value={f[k]} onChange={(e) => set(k)(e.target.value)} className={inp + ' mt-0'}>
-      <option value="">{all}</option>
-      {opts.map((o) => <option key={o} value={o}>{label(o)}</option>)}
-    </select>
+    [page, q, f.status, f.type, f.branch],
   );
   return (
     <div className="space-y-3">
-      <h1 className="text-xl font-semibold">Leads</h1>
-      <input type="search" placeholder="Search name or phone" value={f.q} onChange={(e) => set('q')(e.target.value)} className={inp + ' mt-0'} />
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-        {sel('status', 'Any status', STATUSES)}
-        {sel('type', 'Any type', TYPES)}
-        {sel('source', 'Any source', SOURCES)}
+      <PageTitle>Leads</PageTitle>
+      <input type="search" aria-label="Search" placeholder="Search name or phone" value={f.q} onChange={(e) => set('q')(e.target.value)} className={inp + ' mt-0'} />
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+        <select aria-label="Status" value={f.status} onChange={(e) => set('status')(e.target.value)} className={inp + ' mt-0'}>
+          <option value="open">Active leads</option>
+          {STATUSES.filter((s) => s !== 'not_interested' && s !== 'lost').map((s) => <option key={s} value={s}>{label(s)}</option>)}
+          <option value="converted">Converted</option>
+          <option value="lost">Lost</option>
+          <option value="not_interested">Not interested</option>
+        </select>
+        <select aria-label="Enquiry type" value={f.type} onChange={(e) => set('type')(e.target.value)} className={inp + ' mt-0'}>
+          <option value="">Any type</option>
+          {TYPES.map((o) => <option key={o} value={o}>{TYPE_LABEL[o]}</option>)}
+        </select>
         <BranchSelect value={f.branch} onChange={set('branch')} />
       </div>
       <ErrorBox msg={error} />
-      {loading ? <Loading /> : !data?.items.length ? <Empty>No leads match.</Empty> : (
+      {loading && !data ? <Loading /> : !data?.items.length ? <Empty>No leads match.</Empty> : (
         <>
-          <ul className="space-y-3 md:hidden">
-            {data.items.map((l) => <LeadCard key={l.id} l={l} />)}
-          </ul>
-          <table className="hidden w-full rounded-xl border bg-white text-sm md:table">
-            <thead className="bg-slate-100 text-left text-slate-600">
-              <tr>{['Name', 'Phone', 'Type', 'Source', 'Status', 'Assignee', 'Next follow-up', 'Created', ''].map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr>
+          <TableWrap>
+            <thead>
+              <tr>{['Name', 'Action', 'Contact number', 'Enquiry date', 'Enquiry type', 'Machine / product', 'Status', 'Remarks'].map((h) => <th key={h} className={th}>{h}</th>)}</tr>
             </thead>
             <tbody>
-              {data.items.map((l) => (
-                <tr key={l.id} onClick={() => nav(`/leads/${l.id}`)} className="cursor-pointer border-t hover:bg-slate-50">
-                  <td className="px-3 py-2 font-medium"><Link to={`/leads/${l.id}`}>{l.name}</Link></td>
-                  <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}><Call phone={l.phone} /></td>
-                  <td className="px-3 py-2">{label(l.type)}</td>
-                  <td className="px-3 py-2">{l.source === 'doctor' && l.sourceDoctorName ? l.sourceDoctorName : label(l.source)}</td>
-                  <td className="px-3 py-2"><Badge>{l.status}</Badge></td>
-                  <td className="px-3 py-2">{l.assignedToName ?? '—'}</td>
-                  <td className="px-3 py-2">{fmtDate(l.nextFollowUpOn)}</td>
-                  <td className="px-3 py-2">{fmtDate(l.createdAt)}</td>
-                  <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}><a href={waLink(l.phone)} target="_blank" rel="noreferrer" className="text-green-700 underline">WhatsApp</a></td>
-                </tr>
-              ))}
+              {data.items.map((l) => {
+                const open = !CLOSED.includes(l.status);
+                return (
+                  <tr key={l.id} onClick={() => nav(`/leads/${l.id}`)} className="cursor-pointer hover:bg-stone-50">
+                    <td className={`${td} font-medium`}><Link to={`/leads/${l.id}`} onClick={(e) => e.stopPropagation()}>{l.name}</Link></td>
+                    <td className={`${td}`} onClick={(e) => e.stopPropagation()}>
+                      {open && canWrite && (
+                        <div className="flex gap-2">
+                          <Link to={`/leads/${l.id}/convert`} className={btnSmPrimary}>Convert</Link>
+                          {l.type === 'sale' && <Link to={`/leads/${l.id}`} className={btnSm}>Quotation</Link>}
+                        </div>
+                      )}
+                    </td>
+                    <td className={td} onClick={(e) => e.stopPropagation()}><Call phone={l.phone} /></td>
+                    <td className={`${td} whitespace-nowrap`}>{fmtDate(l.createdAt)}</td>
+                    <td className={td}>{TYPE_LABEL[l.type]}</td>
+                    <td className={td}>{l.device ?? '—'}</td>
+                    <td className={td}><Badge>{l.status}</Badge></td>
+                    <td className={`${td} max-w-48 truncate`} title={l.latestNote ?? undefined}>{l.latestNote ?? '—'}</td>
+                  </tr>
+                );
+              })}
             </tbody>
-          </table>
+          </TableWrap>
           <Pager page={page} total={data.total} size={SIZE} onChange={setPage} />
         </>
       )}
     </div>
-  );
-}
-
-function LeadCard({ l }: { l: LeadRow }) {
-  return (
-    <li className={card}>
-      <Link to={`/leads/${l.id}`} className="block">
-        <div className="flex items-start justify-between gap-2">
-          <p className="font-medium">{l.name}</p>
-          <Badge>{l.status}</Badge>
-        </div>
-        <p className="text-sm text-slate-600">
-          {label(l.type)} · {l.source === 'doctor' && l.sourceDoctorName ? l.sourceDoctorName : label(l.source)}
-        </p>
-        <p className="text-sm text-slate-600">Follow-up {fmtDate(l.nextFollowUpOn)} · {l.assignedToName ?? 'Unassigned'}</p>
-      </Link>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <a href={`tel:${l.phone}`} className={btnGhost}>Call {l.phone}</a>
-        <a href={waLink(l.phone)} target="_blank" rel="noreferrer" className={btnGhost}>WhatsApp</a>
-      </div>
-    </li>
   );
 }

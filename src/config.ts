@@ -4,10 +4,14 @@ export const INTERFACE = 'operations';
 
 // One entry per screen. `any` = the user needs at least one of these permissions to see it.
 export const NAV: { to: string; label: string; any: string[] }[] = [
-  { to: '/tasks', label: 'My Tasks', any: ['tasks:read'] },
+  { to: '/', label: 'Dashboard', any: ['tasks:read'] },
   { to: '/leads', label: 'Leads', any: ['leads:read'] },
-  { to: '/customers', label: 'Customers', any: ['customers:read'] },
+  { to: '/rentals', label: 'Rentals', any: ['customers:read'] },
+  { to: '/sleep-studies', label: 'Sleep Studies', any: ['customers:read'] },
+  { to: '/sales', label: 'Sales', any: ['customers:read'] },
+  { to: '/returns', label: 'Returned', any: ['customers:read'] },
+  { to: '/tasks', label: 'Tasks', any: ['tasks:read'] },
   { to: '/payments', label: 'Payments', any: ['payments:read'] },
-  { to: '/commission', label: 'Commission', any: ['commission:read'] },
   { to: '/refunds', label: 'Refunds', any: ['refunds:read', 'refunds:request'] },
+  { to: '/commission', label: 'Commission', any: ['commission:read'] },
 ];

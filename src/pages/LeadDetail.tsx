@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router';
 import { api } from '../api/client';
 import { useAuth } from '../auth';
 import { Badge, btnGhost, btnPrimary, Call, card, Empty, ErrorBox, Field, inp, Loading } from '../components/ui';
-import { errMsg, fmtDate, fmtDateTime, fromLocalInput, label, toLocalInput, waLink } from '../lib/format';
+import { errMsg, fmtDate, fmtDateTime, fromLocalInput, inr, label, toLocalInput, waLink } from '../lib/format';
 import type { Lead } from '../lib/types';
 import { useLoad } from '../lib/useLoad';
 import { STATUSES } from './Leads';
@@ -23,16 +23,16 @@ export function LeadDetail() {
   const converted = l.status === 'converted';
   return (
     <div className="space-y-3">
-      <Link to="/leads" className="text-sm text-blue-700">← All leads</Link>
+      <Link to="/leads" className="text-sm text-brand-600">← All leads</Link>
       <div className={card}>
         <div className="flex items-start justify-between gap-2">
           <h1 className="text-xl font-semibold">{l.name}</h1>
           <Badge>{l.status}</Badge>
         </div>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-stone-600">
           {label(l.type)} · {l.source === 'doctor' && l.sourceDoctorName ? l.sourceDoctorName : label(l.source)} · {label(l.branch)} · {l.area ?? 'No area'}
         </p>
-        <p className="text-sm text-slate-600">Created {fmtDate(l.createdAt)}{l.device && ` · ${l.device}`}</p>
+        <p className="text-sm text-stone-600">Created {fmtDate(l.createdAt)}{l.device && ` · ${l.device}`}</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a href={`tel:${l.phone}`} className={btnPrimary}>Call {l.phone}</a>
           <a href={waLink(l.phone)} target="_blank" rel="noreferrer" className={btnGhost}>WhatsApp</a>
@@ -43,11 +43,12 @@ export function LeadDetail() {
       {!converted && can('leads:write') && <StatusBox key={`${l.status}${l.nextFollowUpOn}`} l={l} onSaved={reload} />}
       <FollowUpAssignee key={`${l.nextFollowUpOn}${l.assignedTo}`} l={l} onSaved={reload} canWrite={can('leads:write') && !converted} canAssign={can('leads:assign') && !converted} myId={user!.id} />
       {can('leads:write') && !converted && <DetailsForm l={l} onSaved={reload} />}
+      {l.type === 'sale' && !converted && can('leads:write') && <QuotationBox l={l} onSaved={reload} />}
       <Section title="Open tasks">
         {l.tasks.filter((t) => t.status !== 'done' && t.status !== 'cancelled').length === 0 ? <Empty>No open tasks.</Empty> : (
           <ul className="space-y-1 text-sm">
             {l.tasks.filter((t) => t.status !== 'done' && t.status !== 'cancelled').map((t) => (
-              <li key={t.id} className="flex justify-between gap-2"><span>{t.title}</span><span className="text-slate-600">{fmtDate(t.dueOn)}</span></li>
+              <li key={t.id} className="flex justify-between gap-2"><span>{t.title}</span><span className="text-stone-600">{fmtDate(t.dueOn)}</span></li>
             ))}
           </ul>
         )}
@@ -86,7 +87,7 @@ function StatusBox({ l, onSaved }: { l: Lead; onSaved: () => void }) {
       {needReason && changed && <div className="mt-2"><Field label="Reason (required)"><textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} className={inp} /></Field></div>}
       <ErrorBox msg={err} />
       {(changed || (status === 'follow_up' && date !== l.nextFollowUpOn)) && <button className={`${btnPrimary} mt-2 w-full`} disabled={blocked} onClick={save}>Save status</button>}
-      <p className="mt-2 text-xs text-slate-500">To mark a lead as converted, use the Convert lead button.</p>
+      <p className="mt-2 text-xs text-stone-500">To mark a lead as converted, use the Convert lead button.</p>
     </Section>
   );
 }
@@ -128,7 +129,7 @@ function DetailsForm({ l, onSaved }: { l: Lead; onSaved: () => void }) {
     price: d?.price?.toString() ?? '', rentalPrice: d?.rentalPrice?.toString() ?? '', deposit: d?.deposit?.toString() ?? '', scheduleAt: toLocalInput(d?.scheduleAt),
   });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  if (l.type === 'technical_service') return <Section title="Branch-head details"><p className="text-sm text-slate-600">Technical service is handled in the Service interface.</p></Section>;
+  if (l.type === 'technical_service') return <Section title="Branch-head details"><p className="text-sm text-stone-600">Technical service is handled in the Service interface.</p></Section>;
   const t = l.type;
   const num = (s: string) => (s === '' ? undefined : Number(s));
   const text = (k: 'preciseLocation' | 'machineDescription', l: string) => (
@@ -197,12 +198,51 @@ function Timeline({ l, onSaved, canWrite }: { l: Lead; onSaved: () => void; canW
       {events.length === 0 ? <Empty>Nothing yet.</Empty> : (
         <ul className="space-y-3">
           {events.map((e) => (
-            <li key={e.id} className="border-l-2 border-slate-300 pl-3 text-sm">
-              <p className="text-xs text-slate-500">{label(e.type)} · {fmtDateTime(e.at)}{e.byName && ` · ${e.byName}`}</p>
+            <li key={e.id} className="border-l-2 border-stone-300 pl-3 text-sm">
+              <p className="text-xs text-stone-500">{label(e.type)} · {fmtDateTime(e.at)}{e.byName && ` · ${e.byName}`}</p>
               <p className="whitespace-pre-wrap">{e.body}</p>
             </li>
           ))}
         </ul>
+      )}
+    </Section>
+  );
+}
+
+// Sale leads only: send the quoted price on WhatsApp, or print it. Uses the saved branch-head details.
+function QuotationBox({ l, onSaved }: { l: Lead; onSaved: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const product = l.details?.machineDescription;
+  const price = l.details?.price;
+  const ready = !!product && price != null;
+  async function send() {
+    setBusy(true); setErr(null);
+    const w = window.open('', '_blank'); // opened synchronously so mobile browsers do not block it
+    const { data, error } = await api.POST('/api/messages/prepare', { body: { template: 'quotation', subjectType: 'lead', subjectId: l.id } });
+    if (!data) { w?.close(); setBusy(false); return setErr(errMsg(error)); }
+    // Record "quoted" before leaving this page (if the browser blocked the new tab, this page navigates to WhatsApp instead).
+    const id = { params: { path: { id: l.id } } };
+    const r1 = l.status === 'quoted' ? undefined : await api.PATCH('/api/leads/{id}', { ...id, body: { status: 'quoted' } });
+    const r2 = await api.POST('/api/leads/{id}/events', { ...id, body: { type: 'note', body: `Quotation sent: ${inr(price)}` } });
+    setBusy(false);
+    if (r1?.error || r2.error) setErr(errMsg(r1?.error ?? r2.error));
+    onSaved();
+    if (w) w.location.href = data.url; else window.location.href = data.url;
+  }
+  return (
+    <Section title="Quotation">
+      {ready ? (
+        <p className="text-sm">{product} · <b>{inr(price)}</b></p>
+      ) : (
+        <p className="text-sm text-stone-600">Fill in the machine description and sale price in Branch-head details first, then save.</p>
+      )}
+      <ErrorBox msg={err} />
+      {ready && (
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <button className={btnPrimary} disabled={busy} onClick={send}>{busy ? 'Opening…' : 'Send on WhatsApp'}</button>
+          <Link to={`/leads/${l.id}/quotation`} className={btnGhost}>Print / save as PDF</Link>
+        </div>
       )}
     </Section>
   );

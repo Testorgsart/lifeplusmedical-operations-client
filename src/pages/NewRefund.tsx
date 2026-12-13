@@ -79,18 +79,18 @@ export function NewRefund() {
             {data?.items.map((c) => (
               <li key={c.subjectId}>
                 <button type="button" className={`${card} min-h-14 w-full text-left`} onClick={() => setSubject({ subjectType: c.subjectType, subjectId: c.subjectId })}>
-                  <b>{c.patientName}</b> · {c.patientPhone}<span className="block text-sm text-slate-600">{c.label} · deposit {inr(c.depositAmount)}</span>
+                  <b>{c.patientName}</b> · {c.patientPhone}<span className="block text-sm text-stone-600">{c.label} · deposit {inr(c.depositAmount)}</span>
                 </button>
               </li>
             ))}
           </ul>
-          {data && !data.items.length && <p className="text-sm text-slate-500">No ended rentals or sales found.</p>}
+          {data && !data.items.length && <p className="text-sm text-stone-500">No ended rentals or sales found.</p>}
         </div>
       ) : (
         <div className={card}>
           <p className="font-semibold">{cand.patientName} · {cand.patientPhone}</p>
-          <p className="text-sm text-slate-600">{cand.label} · deposit <b>{inr(cand.depositAmount)}</b></p>
-          <button type="button" className="mt-1 text-sm text-blue-700 underline" onClick={() => setSubject(null)}>Choose someone else</button>
+          <p className="text-sm text-stone-600">{cand.label} · deposit <b>{inr(cand.depositAmount)}</b></p>
+          <button type="button" className="mt-1 text-sm text-brand-600 underline" onClick={() => setSubject(null)}>Choose someone else</button>
         </div>
       )}
       {cand && <>
@@ -100,7 +100,7 @@ export function NewRefund() {
         <section className="space-y-2">
           <h2 className="font-semibold">Deductions</h2>
           {deds.map((d, i) => (
-            <div key={i} className="grid grid-cols-[1fr_1fr] gap-2 rounded-lg bg-white p-2 ring-1 ring-slate-200">
+            <div key={i} className="grid grid-cols-[1fr_1fr] gap-2 rounded-lg bg-white p-2 ring-1 ring-stone-200">
               <select aria-label="Deduction type" value={d.type} onChange={(e) => setDed(i, { type: e.target.value as DType })} className={inp + ' mt-0'}>
                 <option value="transport">Transport</option><option value="damage">Damage</option><option value="other">Other</option>
               </select>
@@ -111,7 +111,7 @@ export function NewRefund() {
           ))}
           <button type="button" className={`${btnGhost} w-full`} onClick={() => setDeds([...deds, { type: 'transport', amount: '', note: '' }])}>+ Add deduction</button>
         </section>
-        <div className={`rounded-xl p-4 text-center ${refund < 0 ? 'bg-red-100 text-red-900' : 'bg-blue-50 text-blue-900'}`}>
+        <div className={`rounded-xl p-4 text-center ${refund < 0 ? 'bg-red-100 text-red-900' : 'bg-brand-50 text-brand-800'}`}>
           <p className="text-sm">Refund amount = deposit {inr(cand.depositAmount)} − deductions {inr(deducted)}</p>
           <p className="text-3xl font-bold">{inr(refund)}</p>
         </div>

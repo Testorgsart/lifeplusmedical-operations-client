@@ -5,6 +5,9 @@
 **Brief refs:** §6, §7, §8. Reminder logic: backend `docs/reminders-spec.md`. Data: backend `docs/data-model.md`.
 **Must be fully defined by 2 Dec 2026.** Items marked OPEN wait on the POC.
 
+## Operations refinement, 13 Dec 2026 (supersedes screens 1, 2, 4, 5, 6, 8, 11 where they differ)
+Sidebar layout and brand theme from the company logo (`brand-600` red, `stone` neutrals). Screens now: **Dashboard** (`/`: today's tasks grouped as rental payment follow-ups, service reminders, other; overview counts; quick actions), **Leads** (simple table, Convert, Quotation for sale leads), **Convert lead** (type-specific form, rental tenure 15 days / 1 month, bank details for the deposit refund, signed-form upload), **Rentals / Sleep Studies / Sales** (separate tables, `/rentals?filter=ending|due`, `/sales?filter=service`), **Return machine** (`/rentals/:id/return`), **Returned** (tracker + daily return report CSV, needs `returns:report`), **Tasks** (outcomes: follow-up completed, payment received, extended, wants to return). Old `/customers` redirects to `/rentals`; detail stays `/customers/:type/:id`. Rent payments record the first day of the tenure paid for. Shared: `components/Documents.tsx` (signed forms), `TaskCard.tsx`, `RecordBits.tsx`. See the backend `docs/decisions.md` D13 and `docs/open-questions.md` Q23 to Q27.
+
 ## Navigation (shown by permission)
 
 | Menu | Needs | Screens |
@@ -174,3 +177,4 @@ Q2 statuses and fields · Q4 reminder details · Q5 report delivery · Q6 commis
 | 12 Dec 2026 | Commission and Refunds (new refund, list, approve/reject/paid, bank details with audit notice) built | Claude Code |
 | 12 Dec 2026 | Customers (rentals/sales/sleep studies + detail), Payments list, Record payment, printable receipt built. Payments list has no mode/branch filter (API lacks them) | Claude Code |
 | 12 Dec 2026 | My Tasks, Leads list, Lead detail, Convert lead built; nav filtered by `resource:action` permissions; shared helpers in src/lib and src/components/ui | Claude Code |
+| 13 Dec 2026 | Operations refinement (D13): brand theme + sidebar, dashboard, simplified leads, type-specific convert with signed forms and bank details, three separate tables, return machine, returned tracker + report CSV, quotation, tenure-based rent payments. Verified in the browser as priya.udupi, admin and ravi.mangalore; 375px checked on dashboard, leads, convert, rentals, return, returns. Not verified: actual printing, refund-pickup-only landing | Claude Code |

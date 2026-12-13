@@ -79,25 +79,25 @@ function RefundCard({ r, approver, onChange }: { r: Refund; approver: boolean; o
   return (
     <li className={card}>
       <div className="flex items-start justify-between gap-2">
-        <div><p className="font-medium">{r.patientName}</p><p className="text-sm text-slate-600">{r.patientPhone} · returned {fmtDate(r.returnedOn)}</p></div>
+        <div><p className="font-medium">{r.patientName}</p><p className="text-sm text-stone-600">{r.patientPhone} · returned {fmtDate(r.returnedOn)}</p></div>
         <Badge>{r.status}</Badge>
       </div>
       <dl className="mt-2 grid grid-cols-3 gap-2 text-center text-sm">
-        <div><dt className="text-xs text-slate-500">Deposit</dt><dd className="font-medium">{inr(r.depositAmount)}</dd></div>
-        <div><dt className="text-xs text-slate-500">Deductions</dt><dd className="font-medium">{inr(deductions)}</dd></div>
-        <div><dt className="text-xs text-slate-500">Refund</dt><dd className="text-base font-bold">{inr(r.refundAmount)}</dd></div>
+        <div><dt className="text-xs text-stone-500">Deposit</dt><dd className="font-medium">{inr(r.depositAmount)}</dd></div>
+        <div><dt className="text-xs text-stone-500">Deductions</dt><dd className="font-medium">{inr(deductions)}</dd></div>
+        <div><dt className="text-xs text-stone-500">Refund</dt><dd className="text-base font-bold">{inr(r.refundAmount)}</dd></div>
       </dl>
-      <p className="mt-1 text-sm text-slate-600">Account XXXX{r.bankAccountLast4}</p>
-      <button className="mt-1 min-h-11 text-sm text-blue-700 underline" onClick={() => setOpen(!open)}>{open ? 'Hide details' : 'Show details'}</button>
+      <p className="mt-1 text-sm text-stone-600">Account XXXX{r.bankAccountLast4}</p>
+      <button className="mt-1 min-h-11 text-sm text-brand-600 underline" onClick={() => setOpen(!open)}>{open ? 'Hide details' : 'Show details'}</button>
       {open && (
         <div className="space-y-1 text-sm">
           <p><b>Reason:</b> {r.reason}</p>
           {r.problems && <p><b>Problems:</b> {r.problems}</p>}
           {r.deductions.map((d, i) => <p key={i}>{label(d.type)}: {inr(d.amount)}{d.note && ` (${d.note})`}</p>)}
-          <p className="text-slate-600">Collected by {r.collectedByName ?? '—'} · {label(r.branch)}</p>
-          {r.approvedByName && <p className="text-slate-600">{r.status === 'rejected' ? 'Rejected' : 'Approved'} by {r.approvedByName} on {fmtDate(r.approvedAt)}</p>}
+          <p className="text-stone-600">Collected by {r.collectedByName ?? '—'} · {label(r.branch)}</p>
+          {r.approvedByName && <p className="text-stone-600">{r.status === 'rejected' ? 'Rejected' : 'Approved'} by {r.approvedByName} on {fmtDate(r.approvedAt)}</p>}
           {r.rejectedReason && <p><b>Rejection reason:</b> {r.rejectedReason}</p>}
-          {r.status === 'paid' && <p className="text-slate-600">Paid {fmtDate(r.refundedOn)} · NEFT {r.neftUtr}{r.challanRef && ` · challan ${r.challanRef}`}</p>}
+          {r.status === 'paid' && <p className="text-stone-600">Paid {fmtDate(r.refundedOn)} · NEFT {r.neftUtr}{r.challanRef && ` · challan ${r.challanRef}`}</p>}
         </div>
       )}
       {approver && !act && (
@@ -111,7 +111,7 @@ function RefundCard({ r, approver, onChange }: { r: Refund; approver: boolean; o
         </div>
       )}
       {act === 'reject' && (
-        <div className="mt-3 space-y-2 rounded-lg bg-slate-50 p-3">
+        <div className="mt-3 space-y-2 rounded-lg bg-stone-50 p-3">
           <Field label="Reason for rejecting (required)"><textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} className={inp} /></Field>
           <div className="flex gap-2">
             <button className={btnDanger} disabled={busy || !reason.trim()} onClick={() => run(() => api.POST('/api/refunds/{id}/reject', { ...params, body: { reason: reason.trim() } }))}>Reject refund</button>
@@ -120,7 +120,7 @@ function RefundCard({ r, approver, onChange }: { r: Refund; approver: boolean; o
         </div>
       )}
       {act === 'paid' && (
-        <div className="mt-3 space-y-2 rounded-lg bg-slate-50 p-3">
+        <div className="mt-3 space-y-2 rounded-lg bg-stone-50 p-3">
           <Field label="NEFT UTR (required)"><input minLength={6} maxLength={40} value={utr} onChange={(e) => setUtr(e.target.value)} className={inp} /></Field>
           <Field label="Refunded on"><input type="date" max={today()} value={date} onChange={(e) => setDate(e.target.value)} className={inp} /></Field>
           <Field label="Challan ref (optional)"><input maxLength={60} value={challan} onChange={(e) => setChallan(e.target.value)} className={inp} /></Field>

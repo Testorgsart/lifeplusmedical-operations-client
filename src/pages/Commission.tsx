@@ -46,13 +46,13 @@ function Item({ c, canPay, onPaid }: { c: Row; canPay: boolean; onPaid: () => vo
   return (
     <li className={card}>
       <div className="flex items-start justify-between gap-2">
-        <div><p className="font-medium">{c.doctorName}</p><p className="text-sm text-slate-600">For rental of {c.patientName}</p></div>
+        <div><p className="font-medium">{c.doctorName}</p><p className="text-sm text-stone-600">For rental of {c.patientName}</p></div>
         <Badge>{c.status}</Badge>
       </div>
       <p className="mt-1 text-sm">{c.amount == null ? 'Amount not decided yet' : inr(c.amount)}{c.status === 'paid' && ` · paid ${fmtDate(c.paidOn)} by ${c.payoutMode}${c.payoutRef ? ` (${c.payoutRef})` : ''}`}</p>
       {canPay && c.status === 'due' && !open && <button className={`${btnPrimary} mt-2 w-full`} onClick={() => setOpen(true)}>Pay</button>}
       {open && (
-        <div className="mt-3 space-y-3 rounded-lg bg-slate-50 p-3">
+        <div className="mt-3 space-y-3 rounded-lg bg-stone-50 p-3">
           <Field label="Amount (₹)"><input type="number" min={1} inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className={inp} /></Field>
           <ModeButtons value={mode} onChange={setMode} />
           <Field label={needRef ? 'Reference (required)' : 'Reference (optional)'}><input value={ref} onChange={(e) => setRef(e.target.value)} className={inp} /></Field>

@@ -29,6 +29,7 @@ export const label = (s?: string | null) => (s === 'upi' ? 'UPI' : s ? s.replace
 export function errMsg(e: unknown): string {
   const x = e as { error?: string; message?: string; issues?: { path?: (string | number)[]; message?: string }[]; permission?: string } | undefined;
   if (!x || typeof x !== 'object') return 'Something went wrong. Try again.';
+  if (x.error === 'not_found') return 'Not found (it may belong to another branch).';
   if (x.message) return x.message;
   if (x.error === 'validation' && x.issues?.length) return x.issues.map((i) => `${i.path?.join('.') ?? ''} ${i.message ?? ''}`.trim()).join('; ');
   if (x.error === 'forbidden') return 'You do not have permission to do that.';

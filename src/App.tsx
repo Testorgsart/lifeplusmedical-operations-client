@@ -8,7 +8,12 @@ import { ConvertLead } from './pages/ConvertLead';
 import { LeadDetail } from './pages/LeadDetail';
 import { Leads } from './pages/Leads';
 import { CustomerDetail } from './pages/CustomerDetail';
-import { Customers } from './pages/Customers';
+import { Quotation } from './pages/Quotation';
+import { Rentals } from './pages/Rentals';
+import { Returns } from './pages/Returns';
+import { ReturnMachine } from './pages/ReturnMachine';
+import { Sales } from './pages/Sales';
+import { SleepStudies } from './pages/SleepStudies';
 import { PaymentReceipt } from './pages/PaymentReceipt';
 import { Payments } from './pages/Payments';
 import { RecordPayment } from './pages/RecordPayment';
@@ -33,8 +38,14 @@ export function App() {
         <Route path="tasks" element={<Tasks />} />
         <Route path="leads" element={<Leads />} />
         <Route path="leads/:id" element={<LeadDetail />} />
+        <Route path="leads/:id/quotation" element={<Quotation />} />
         <Route path="leads/:id/convert" element={<ConvertLead />} />
-        <Route path="customers" element={<Customers />} />
+        <Route path="rentals" element={<Rentals />} />
+        <Route path="rentals/:id/return" element={<ReturnMachine />} />
+        <Route path="sleep-studies" element={<SleepStudies />} />
+        <Route path="sales" element={<Sales />} />
+        <Route path="returns" element={<Returns />} />
+        <Route path="customers" element={<Navigate to="/rentals" replace />} />
         <Route path="customers/:type/:id" element={<CustomerDetail />} />
         <Route path="commission" element={<Commission />} />
         <Route path="refunds" element={<Refunds />} />
