@@ -6,7 +6,7 @@ import { errMsg, fmtDate, label, today } from '../lib/format';
 import { addTenure, fetchRec, fetchRecs, isRecType, REC_TABS, summary, type Rec, type RecType } from '../lib/records';
 import { useDebounced, useLoad } from '../lib/useLoad';
 
-const KINDS = { rentals: ['rent', 'deposit'], sales: ['sale'], 'sleep-studies': ['sleep_study'] } as const;
+const KINDS = { rentals: ['rent', 'deposit', 'accessories'], sales: ['sale'], 'sleep-studies': ['sleep_study'] } as const;
 
 export function RecordPayment() {
   const [sp] = useSearchParams();
@@ -97,7 +97,7 @@ function PaymentForm({ rec, onChange }: { rec: Rec; onChange?: () => void }) {
       </div>
       {kinds.length > 1 && (
         <div className="grid grid-cols-2 gap-2">
-          {kinds.map((k) => <button type="button" key={k} aria-pressed={kind === k} onClick={() => setKind(k)} className={`min-h-12 rounded-xl border-2 font-semibold ${kind === k ? 'border-brand-600 bg-brand-50 text-brand-800' : 'border-stone-300 bg-white'}`}>{label(k)}</button>)}
+          {kinds.map((k) => <button type="button" key={k} aria-pressed={kind === k} onClick={() => { setKind(k); if (k === 'accessories' && rental) setAmount(String(rental.accessories.reduce((a, x) => a + x.amount, 0) || '')); }} className={`min-h-12 rounded-xl border-2 font-semibold ${kind === k ? 'border-brand-600 bg-brand-50 text-brand-800' : 'border-stone-300 bg-white'}`}>{label(k)}</button>)}
         </div>
       )}
       {kind === 'rent' && rental && (

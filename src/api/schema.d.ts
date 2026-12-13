@@ -1415,6 +1415,11 @@ export interface paths {
                         monthlyRent: number;
                         /** @default 0 */
                         deposit?: number;
+                        /** @default [] */
+                        accessories?: {
+                            name: string;
+                            amount: number;
+                        }[];
                         machine?: string;
                         serialNo?: string;
                         bank?: {
@@ -1449,6 +1454,9 @@ export interface paths {
                         doneOn?: string;
                         price?: number;
                         equipment?: string;
+                        age?: number;
+                        weightKg?: number;
+                        height?: string;
                     };
                 };
             };
@@ -1765,6 +1773,10 @@ export interface paths {
                                 doctorName: string | null;
                                 /** @enum {string} */
                                 tenure: "15_days" | "1_month";
+                                accessories: {
+                                    name: string;
+                                    amount: number;
+                                }[];
                                 machine: string | null;
                                 serialNo: string | null;
                                 remarks: string | null;
@@ -1835,6 +1847,10 @@ export interface paths {
                             doctorName: string | null;
                             /** @enum {string} */
                             tenure: "15_days" | "1_month";
+                            accessories: {
+                                name: string;
+                                amount: number;
+                            }[];
                             machine: string | null;
                             serialNo: string | null;
                             remarks: string | null;
@@ -1893,6 +1909,10 @@ export interface paths {
                         machine?: string;
                         serialNo?: string;
                         remarks?: string;
+                        accessories?: {
+                            name: string;
+                            amount: number;
+                        }[];
                     };
                 };
             };
@@ -1924,6 +1944,10 @@ export interface paths {
                             doctorName: string | null;
                             /** @enum {string} */
                             tenure: "15_days" | "1_month";
+                            accessories: {
+                                name: string;
+                                amount: number;
+                            }[];
                             machine: string | null;
                             serialNo: string | null;
                             remarks: string | null;
@@ -2336,6 +2360,9 @@ export interface paths {
                                 doctorName: string | null;
                                 equipment: string | null;
                                 remarks: string | null;
+                                age: number | null;
+                                weightKg: number | null;
+                                height: string | null;
                                 /** @enum {string} */
                                 status: "scheduled" | "done";
                                 documents: string[];
@@ -2397,6 +2424,9 @@ export interface paths {
                             doctorName: string | null;
                             equipment: string | null;
                             remarks: string | null;
+                            age: number | null;
+                            weightKg: number | null;
+                            height: string | null;
                             /** @enum {string} */
                             status: "scheduled" | "done";
                             documents: string[];
@@ -2444,6 +2474,9 @@ export interface paths {
                         price?: number;
                         equipment?: string;
                         remarks?: string;
+                        age?: number;
+                        weightKg?: number;
+                        height?: string;
                     };
                 };
             };
@@ -2473,6 +2506,9 @@ export interface paths {
                             doctorName: string | null;
                             equipment: string | null;
                             remarks: string | null;
+                            age: number | null;
+                            weightKg: number | null;
+                            height: string | null;
                             /** @enum {string} */
                             status: "scheduled" | "done";
                             documents: string[];
@@ -3226,7 +3262,7 @@ export interface paths {
                     subjectType?: string;
                     subjectId?: string;
                     patientId?: string;
-                    kind?: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                    kind?: "rent" | "deposit" | "accessories" | "sleep_study" | "sale" | "service";
                     from?: string;
                     to?: string;
                     q?: string;
@@ -3249,7 +3285,7 @@ export interface paths {
                                 id: string;
                                 receiptNo: string;
                                 /** @enum {string} */
-                                kind: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                                kind: "rent" | "deposit" | "accessories" | "sleep_study" | "sale" | "service";
                                 amount: number;
                                 /** @enum {string} */
                                 mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
@@ -3287,7 +3323,7 @@ export interface paths {
                 content: {
                     "application/json": {
                         /** @enum {string} */
-                        kind: "rent" | "deposit" | "sleep_study" | "sale";
+                        kind: "rent" | "deposit" | "accessories" | "sleep_study" | "sale";
                         amount: number;
                         /** @enum {string} */
                         mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
@@ -3312,7 +3348,7 @@ export interface paths {
                             id: string;
                             receiptNo: string;
                             /** @enum {string} */
-                            kind: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                            kind: "rent" | "deposit" | "accessories" | "sleep_study" | "sale" | "service";
                             amount: number;
                             /** @enum {string} */
                             mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";
@@ -3419,7 +3455,7 @@ export interface paths {
                             id: string;
                             receiptNo: string;
                             /** @enum {string} */
-                            kind: "rent" | "deposit" | "sleep_study" | "sale" | "service";
+                            kind: "rent" | "deposit" | "accessories" | "sleep_study" | "sale" | "service";
                             amount: number;
                             /** @enum {string} */
                             mode: "cash" | "upi" | "transfer" | "challan" | "cheque" | "other";

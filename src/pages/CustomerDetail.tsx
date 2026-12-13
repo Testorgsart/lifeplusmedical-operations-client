@@ -26,6 +26,7 @@ function rows(rec: Rec): [string, ReactNode][] {
     return [
       ['Machine', d.machine], ['Machine / serial no.', d.serialNo], ['Tenure', label(d.tenure)], ['Rental start date', fmtDate(d.startDate)], ['Rental end date', fmtDate(d.endDate)],
       ['Rent amount', inr(d.monthlyRent)], ['Deposit amount', inr(d.deposit)],
+      ...(d.accessories.length ? [['Accessories', d.accessories.map((x) => `${x.name} ${inr(x.amount)}`).join(', ')]] as [string, ReactNode][] : []),
       ...(d.status === 'returned' ? [] : [['Next payment due', fmtDate(d.nextPaymentDue)], ['Payment status', <Badge key="p" tone={PAY_TONE[d.paymentStatus]}>{d.paymentStatus}</Badge>]] as [string, ReactNode][]),
       ['Doctor', d.doctorName], ['Remarks', d.remarks],
     ];
@@ -41,7 +42,7 @@ function rows(rec: Rec): [string, ReactNode][] {
   }
   const d = rec.d;
   return [
-    ['Study date', d.doneOn ? fmtDate(d.doneOn) : d.scheduledAt ? fmtDateTime(d.scheduledAt) : 'Not scheduled'], ['Machine / equipment', d.equipment], ['Price', inr(d.price)], ['Doctor', d.doctorName], ['Remarks', d.remarks],
+    ['Study date', d.doneOn ? fmtDate(d.doneOn) : d.scheduledAt ? fmtDateTime(d.scheduledAt) : 'Not scheduled'], ['Machine / equipment', d.equipment], ['Age', d.age?.toString()], ['Weight', d.weightKg ? `${d.weightKg} kg` : null], ['Height', d.height], ['Price', inr(d.price)], ['Doctor', d.doctorName], ['Remarks', d.remarks],
   ];
 }
 

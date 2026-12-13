@@ -4,7 +4,7 @@ import { api } from '../api/client';
 import { useAuth } from '../auth';
 import { PickDocs, uploadPending } from '../components/Documents';
 import { btnPrimary, ErrorBox, Field, inp, Loading } from '../components/ui';
-import { addDays, errMsg, fmtDate, fromLocalInput, label, toLocalInput, today } from '../lib/format';
+import { addDays, errMsg, fmtDate, fromLocalInput, inr, label, toLocalInput, today } from '../lib/format';
 import { useLoad } from '../lib/useLoad';
 
 type Kind = 'rental' | 'sale' | 'sleep_study';
@@ -33,6 +33,7 @@ export function ConvertLead() {
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [tenure, setTenure] = useState<Tenure>('1_month');
   const [bank, setBank] = useState({ accountName: '', accountNumber: '', ifsc: '', bankName: '' });
+  const [extras, setExtras] = useState<{ name: string; amount: string }[]>([]); // accessory charges, e.g. Leakport 1000
   const [files, setFiles] = useState<Record<string, File | undefined>>({});
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -58,6 +59,8 @@ export function ConvertLead() {
   );
   const deposit = Number(v.deposit || 0);
   const needBank = k === 'rental' && deposit > 0;
+  const extrasTotal = extras.reduce((a, x) => a + (Number(x.amount) || 0), 0);
+  const setExtra = (i: number, patch: Partial<{ name: string; amount: string }>) => setExtras(extras.map((x, j) => (j === i ? { ...x, ...patch } : x)));
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -73,11 +76,12 @@ export function ConvertLead() {
         if (!/^\d{6,20}$/.test(b.accountNumber)) return setErr('Account number: digits only, 6 to 20 digits.');
         if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(b.ifsc)) return setErr('Check the IFSC code (for example HDFC0001234).');
       }
-      body = { ...who, type: k, startDate: v.startDate, tenure, monthlyRent: n(v.monthlyRent)!, deposit, machine: v.machine.trim() || undefined, serialNo: v.serialNo?.trim() || undefined, bank: needBank ? b : undefined } as const;
+      const accessories = extras.filter((x) => x.name.trim()).map((x) => ({ name: x.name.trim(), amount: Number(x.amount) || 0 }));
+      body = { ...who, type: k, accessories, startDate: v.startDate, tenure, monthlyRent: n(v.monthlyRent)!, deposit, machine: v.machine.trim() || undefined, serialNo: v.serialNo?.trim() || undefined, bank: needBank ? b : undefined } as const;
     } else if (k === 'sale') {
       body = { ...who, type: k, soldOn: v.soldOn, machinePrice: n(v.machinePrice)!, machine: v.machine.trim() || undefined, serialNo: v.serialNo?.trim() || undefined } as const;
     } else {
-      body = { ...who, type: k, scheduledAt: fromLocalInput(v.scheduledAt), doneOn: v.doneOn || undefined, price: n(v.price), equipment: v.equipment.trim() || undefined } as const;
+      body = { ...who, type: k, scheduledAt: fromLocalInput(v.scheduledAt), doneOn: v.doneOn || undefined, price: n(v.price), equipment: v.equipment.trim() || undefined, age: n(v.age), weightKg: n(v.weightKg), height: v.height?.trim() || undefined } as const;
     }
     setBusy(true);
     const { data, error } = await api.POST('/api/leads/{id}/convert', { params: { path: { id } }, body });
@@ -130,6 +134,23 @@ export function ConvertLead() {
               </div>
               {f('monthlyRent', 'Rent amount per tenure (₹)', { type: 'number', req: true })}
               {f('deposit', 'Deposit amount (₹)', { type: 'number', req: true })}
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium text-stone-700">Accessories charged <span className="font-normal text-stone-500">(optional, not refunded)</span></legend>
+                {extras.map((x, i) => (
+                  <div key={i} className="flex gap-2">
+                    <input aria-label="Accessory name" value={x.name} onChange={(e) => setExtra(i, { name: e.target.value })} className={`${inp} mt-0 flex-1`} placeholder="Name" />
+                    <input aria-label="Accessory amount" inputMode="numeric" value={x.amount} onChange={(e) => setExtra(i, { amount: e.target.value.replace(/\D/g, '') })} className={`${inp} mt-0 w-28`} placeholder="₹" />
+                    <button type="button" aria-label="Remove accessory" onClick={() => setExtras(extras.filter((_, j) => j !== i))} className="min-h-11 px-2 text-stone-500">✕</button>
+                  </div>
+                ))}
+                <div className="flex flex-wrap gap-2">
+                  {['Leakport', 'Hospipe'].filter((n) => !extras.some((x) => x.name === n)).map((n) => (
+                    <button type="button" key={n} onClick={() => setExtras([...extras, { name: n, amount: '' }])} className="min-h-9 rounded-lg border border-stone-300 bg-white px-3 text-sm">+ {n}</button>
+                  ))}
+                  <button type="button" onClick={() => setExtras([...extras, { name: '', amount: '' }])} className="min-h-9 rounded-lg border border-stone-300 bg-white px-3 text-sm">+ Other</button>
+                </div>
+              </fieldset>
+              <p className="text-sm text-stone-600">Total to collect now (rent + deposit + accessories): <b>{inr((Number(v.monthlyRent) || 0) + deposit + extrasTotal)}</b></p>
               {needBank && (
                 <fieldset className="space-y-3 rounded-lg border border-stone-200 bg-white p-3">
                   <legend className="px-1 text-sm font-medium text-stone-700">Bank details for the deposit refund</legend>
@@ -148,6 +169,11 @@ export function ConvertLead() {
               {f('scheduledAt', 'Study date and time', { type: 'datetime-local' })}
               {f('doneOn', 'Already done on', { type: 'date' })}
               {f('equipment', 'Equipment / machine (for example Porti 8)')}
+              <div className="grid grid-cols-3 gap-2">
+                {f('age', 'Age', { type: 'number' })}
+                {f('weightKg', 'Weight (kg)', { type: 'number' })}
+                {f('height', 'Height (e.g. 5.2)')}
+              </div>
               {f('price', 'Price (₹)', { type: 'number' })}
             </>
           )}
